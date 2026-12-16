@@ -15,8 +15,8 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Depop Product API](#depop-product-api) | `/v2/depop/product` | 1 | Read a Depop listing |
-| [Depop Search API](#depop-search-api) | `/v2/depop/search` | 1 | Search Depop listings. country selects the page location and the card currency. |
+| [Depop Product API](#depop-product-api) | `/v2/depop/product` | 100 | Read a Depop listing |
+| [Depop Search API](#depop-search-api) | `/v2/depop/search` | 100 | Search Depop listings. country selects the page location and the card currency. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read a Depop listing: price, condition, and seller.
 
-`GET | POST https://api.piloterr.com/v2/depop/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/depop/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -162,7 +162,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Depop listings. country selects the page location and the card currency.
 
-`GET | POST https://api.piloterr.com/v2/depop/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/depop/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -333,7 +333,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/depop/product` **1**, `/v2/depop/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/depop/product` **100**, `/v2/depop/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Depop API return?
 
