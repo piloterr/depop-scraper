@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/',
+    'query' => 'https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/depop/product?' . $params);

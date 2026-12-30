@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/");
+    "query=" + Uri.EscapeDataString("https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/depop/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/depop/product")
-uri.query = URI.encode_www_form('query' => 'https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/')
+uri.query = URI.encode_www_form('query' => 'https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

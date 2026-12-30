@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/");
+        String query = "query=" + enc("https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/depop/product?" + query))

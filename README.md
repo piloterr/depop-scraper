@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Depop Scraper API by Piloterr – scrape Depop data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=depop-scraper"><img src="images/banner.png" alt="Depop Scraper API by Piloterr – scrape Depop data as JSON" width="100%"></a>
 </p>
 
 # Depop Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=depop-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Depop Scraper API** lets you extract public data from Depop as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Depop Product API** — Read a Depop listing: price, condition, and seller.
-- **Depop Search API** — Search Depop listings.
+- **Depop Product API** — Get one Depop listing from its URL or slug: title, price, brand, condition, availability, photo and seller.
+- **Depop Search API** — Search Depop second-hand fashion listings by keyword or search URL and get titles, prices, images and links as JSON.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Depop Product API](#depop-product-api) | `/v2/depop/product` | 100 | Read a Depop listing |
-| [Depop Search API](#depop-search-api) | `/v2/depop/search` | 100 | Search Depop listings. country selects the page location and the card currency. |
+| [Depop Product API](#depop-product-api) | `/v2/depop/product` | 100 | Get one Depop listing from its URL or slug |
+| [Depop Search API](#depop-search-api) | `/v2/depop/search` | 100 | Search Depop second-hand fashion listings by keyword or search URL and get titles, prices, images and links as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=depop-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Depop Product API
 
-Read a Depop listing: price, condition, and seller.
+Get one Depop listing from its URL or slug: title, price, brand, condition, availability, photo and seller.
 
 `GET | POST https://api.piloterr.com/v2/depop/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Read a Depop listing: price, condition, and seller.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A depop.com /products/{slug}/ URL. |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed listing. |
+| `query` | string | ✅ | URL of a depop.com listing, its /products/ path or its slug. |
+| `return_page_source` | boolean | — | Set to true to get the page HTML in a result field instead of the parsed listing. |
 
 ### Python example
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/depop/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/",
+        "query": "https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/",
     },
     timeout=120,
 )
@@ -97,7 +97,7 @@ type DepopProduct = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/",
+  "query": "https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/depop/product?${params}`, {
@@ -118,7 +118,7 @@ POST https://api.piloterr.com/v2/depop/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/"}
+{"query": "https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/"}
 ```
 </details>
 
@@ -128,17 +128,17 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/",
-  "slug": "meetchq3z-nike-dunk-low-unc-blue-53ee",
+  "url": "https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/",
+  "slug": "anfuw-nike-dunk-low-panda-sneakers-af6e",
   "brand": "Nike",
-  "image": "https://media-photos.depop.com/r1/251051785/5253118339_165d99cfc101444a9a02f7c0f31cfc33/P0.jpg",
-  "price": 35,
-  "title": "Nike Dunk Low UNC blue and white sneakers with perforated toe box #basketball #unc",
+  "image": "https://media-photos.depop.com/r1/411584071/5532130181_1b83bf407e8448caba8e7822defa07e8/P0.jpg",
+  "price": 25,
+  "title": "Nike Dunk Low Panda sneakers in black and white #panda #basketball",
   "seller": "example",
   "currency": "EUR",
   "in_stock": true,
   "condition": "Excellent",
-  "price_display": "€35.00"
+  "price_display": "€25.00"
 }
 ```
 
@@ -146,21 +146,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `slug` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `seller` | string |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `condition` | string |  |
-| `price_display` | string |  |
+| `url` | string | Public URL of the listing. |
+| `slug` | string | Identifier of the listing taken from its URL. |
+| `brand` | string | Brand of the item, when given. |
+| `image` | string | URL of the main photo. |
+| `price` | integer | Price of the item, in the listing currency. |
+| `title` | string | Title of the listing, as written by the seller. |
+| `seller` | string | Depop username of the seller, when shown. |
+| `currency` | string | Currency code of the price, such as EUR or USD. |
+| `in_stock` | boolean | True when the item is still available. |
+| `condition` | string | Condition shown on the listing, when given. |
+| `price_display` | string | Price formatted with its currency symbol. |
 
 ## Depop Search API
 
-Search Depop listings. country selects the page location and the card currency.
+Search Depop second-hand fashion listings by keyword or search URL and get titles, prices, images and links as JSON.
 
 `GET | POST https://api.piloterr.com/v2/depop/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -168,10 +168,10 @@ Search Depop listings. country selects the page location and the card currency.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a depop.com search URL. |
-| `country` | string | — | Location: au, ca, de, fr, gb, ie, it, nz, or us. Default fr. |
-| `page` | number | — | Only page 1 is served. A higher page returns 400. |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed cards. |
+| `query` | string | ✅ | Search words, or a depop.com/search URL. |
+| `country` | string | — | Depop location, which sets the currency: au, ca, de, fr, gb, ie, it, nz or us. Default fr. |
+| `page` | number | — | Only page 1 is served; any other value returns a 400 error. |
+| `return_page_source` | boolean | — | Set to true to get the page HTML in a result field instead of the parsed listings. |
 
 ### Python example
 
@@ -184,7 +184,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/depop/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "nike dunk",
+        "query": "levi 501",
     },
     timeout=120,
 )
@@ -200,7 +200,7 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type DepopSearch = {
   results?: {
     url?: string;
-    size?: string;
+    size?: unknown;
     slug?: string;
     image?: string;
     price?: number;
@@ -218,7 +218,7 @@ type DepopSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "nike dunk",
+  "query": "levi 501",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/depop/search?${params}`, {
@@ -239,7 +239,7 @@ POST https://api.piloterr.com/v2/depop/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "nike dunk"}
+{"query": "levi 501"}
 ```
 </details>
 
@@ -251,14 +251,24 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/",
-      "size": "EUR 42",
-      "slug": "meetchq3z-nike-dunk-low-unc-blue-53ee",
-      "image": "https://media-photos.depop.com/r1/251051785/5253118339_165d99cfc101444a9a02f7c0f31cfc33/P0.jpg",
-      "price": 35,
-      "title": "Nike Dunk Low UNC blue and white sneakers with perforated toe box #basketball #unc",
-      "currency": "EUR",
-      "price_display": "€35.00"
+      "url": "https://www.depop.com/products/justinamcarranzg-levis-501-jeans-medium-07cb/",
+      "size": null,
+      "slug": "justinamcarranzg-levis-501-jeans-medium-07cb",
+      "image": "https://media-photos.depop.com/r1/49318210/5597180773_aed450baffac4b66b7bf337e3eeac548/P0.jpg",
+      "price": 6,
+      "title": "Levi’s 501 Jeans - medium blue 28x30 #womenslevis #levijeans #501",
+      "currency": "USD",
+      "price_display": "$6.00"
+    },
+    {
+      "url": "https://www.depop.com/products/hana_islami-levi-501-great-condition-32x30-6457/",
+      "size": null,
+      "slug": "hana_islami-levi-501-great-condition-32x30-6457",
+      "image": "https://media-photos.depop.com/r1/430065854/repop_239461223_4604062962/5602005668_2a58bcf7609e4861ad6bb05280bf9c5b/P0.jpg",
+      "price": 19.2,
+      "title": "Levi 501 Great condition 32x30 HMU FOR MORE DETAILS",
+      "currency": "USD",
+      "price_display": "$19.20"
     }
   ],
   "pagination": {
@@ -266,7 +276,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 24,
     "total_pages": null,
-    "total_results": 142
+    "total_results": 199000
   }
 }
 ```
@@ -275,16 +285,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: title, url, slug, image, price, price_display, currency and size (null when the card does not show a single size). |
 | `results[].url` | string |  |
-| `results[].size` | string |  |
+| `results[].size` | null |  |
 | `results[].slug` | string |  |
 | `results[].image` | string |  |
 | `results[].price` | integer |  |
 | `results[].title` | string |  |
 | `results[].currency` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page (always 1), per_page (listings returned), total_results announced by Depop when shown, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -318,7 +328,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Depop plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Depop plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=depop-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -334,7 +344,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/depop/product` **100**, `/v2/depop/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/depop/product` **100**, `/v2/depop/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=depop-scraper) for plans.
 
 ### What data does the Depop API return?
 
@@ -374,31 +384,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=depop-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=depop-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=depop-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=depop-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Depop is a trademark of its respective owner. This repository is not affiliated with or endorsed by Depop. Examples are released under the MIT license.</sub>

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.depop.com/products/meetchq3z-nike-dunk-low-unc-blue-53ee/",
+  "query": "https://www.depop.com/products/anfuw-nike-dunk-low-panda-sneakers-af6e/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/depop/product?${params}`, {
